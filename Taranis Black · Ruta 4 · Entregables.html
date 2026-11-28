@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taranis Black · Ruta 4 · Finanzas y operaciones</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1c1c1a;--mut:#6b6b66;--card:#fff;--bd:#e2e0d9;--ac:#1d4f91;--bad:#b3261e;--ok:#2e7d32;--bar:#c9c6bc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe6;--mut:#9a9890;--card:#1f1f1d;--bd:#33332f;--ac:#6ea8f0;--bad:#f2837c;--ok:#7fcf84;--bar:#55534c}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ecebe6;--mut:#9a9890;--card:#1f1f1d;--bd:#33332f;--ac:#6ea8f0;--bad:#f2837c;--ok:#7fcf84;--bar:#55534c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:22px 0 8px}p.s{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.card b{display:block;font-size:22px}.card span{color:var(--mut);font-size:13px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th,td{border:1px solid var(--bd);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.row .l{width:34px;color:var(--mut)}.row .t{flex:1;background:var(--card);border:1px solid var(--bd);height:16px;border-radius:4px;overflow:hidden}
+.row .t i{display:block;height:100%}
+.flow{display:flex;gap:6px;flex-wrap:wrap}
+.flow div{flex:1;min-width:150px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:13px}
+.flow em{display:block;color:var(--bad);font-style:normal;font-weight:bold;margin-top:4px}
+.note{font-size:12.5px;color:var(--mut);margin-top:8px}
+input[type=range]{width:100%}
+.fish text{fill:var(--fg);font-family:Arial,sans-serif}
+</style></head><body><main>
+<h1>Taranis Black · Ruta 4 · Finanzas y operaciones</h1>
+<p class="s">Proceso de aprobación, facturación y expedición B2B. Datos: kit 05 (Presupuesto vs Real) y 06 (SIPOC). Cifras en USD.</p>
+<nav id="nav"></nav>
+
+<section id="sipoc">
+<h2>1. Matriz SIPOC (proceso actual «As-Is»)</h2>
+<div class="sc"><table><tr><th>S · Proveedores</th><th>I · Entradas</th><th>P · Proceso</th><th>O · Salidas</th><th>C · Clientes</th></tr>
+<tr><td>Consultores de ventas B2B y SDRs</td><td>Propuesta firmada en PDF</td><td>1. Recibir y clasificar propuestas por correo</td><td>Orden de venta registrada</td><td>Asistentes financieros</td></tr>
+<tr><td>Clientes corporativos</td><td>Datos catastrales (CNPJ, IE, dirección)</td><td>2. Consultar buró de crédito e historial</td><td>Dictamen de crédito</td><td>Gerente Financiero</td></tr>
+<tr><td>Serasa Experian</td><td>Score, protestos y deudas activas</td><td>3. Someter y aprobar el límite de crédito</td><td>Autorización de facturación a plazo</td><td>Facturación / Contabilidad</td></tr>
+<tr><td>Gerente Financiero</td><td>Aprobación por correo</td><td>4. Emitir NF-e y boletos 30/60/90</td><td>DANFE, XML y boletos</td><td>Cliente comprador</td></tr>
+<tr><td>CD Santa Catarina y transportadoras</td><td>Tabla de fletes y rutas</td><td>5. Orden de expedición y programación</td><td>Picking List y minuta de embarque</td><td>CD Joinville y transportadora</td></tr></table></div>
+<h2>Flujo y puntos de fricción</h2>
+<div class="flow">
+<div><b>1 Correo</b><br>Sin validar stock, crédito ni CNPJ. +40 correos en días pico.<em>Sin prioridad</em></div>
+<div><b>2 Revisión</b><br>3 ventanas: ERP, Serasa y Excel.<em>40 min/pedido</em></div>
+<div><b>3 Solicitud</b><br>Todo pedido, aun de USD 8.000, requiere gerente.<em>Sin matriz de alzada</em></div>
+<div><b>4 Espera</b><br>Correo parado en bandeja del gerente.<em>24–48 h</em></div>
+<div><b>5 Facturar y despachar</b><br>Captura manual y tercer correo al CD.<em>Errores de código y CIF/FOB</em></div></div>
+<p class="note">Meta 2026: firma a expedición en 24 h útiles. Real: más de 5 días útiles. Volumen: 180–220 pedidos al mes (70% de los ingresos).</p>
+<h2>Propuesta «To-Be» (hipótesis para validar)</h2>
+<div class="sc"><table><tr><th>Cuello de botella</th><th>Mejora propuesta</th><th>Indicador</th></tr>
+<tr><td>Correo sin estructura</td><td>Formulario único en CRM con validación de campos obligatorios</td><td>% propuestas completas al primer envío</td></tr>
+<tr><td>Consulta manual a Serasa</td><td>Consulta automática por CNPJ al registrar el pedido</td><td>Minutos por pedido (hoy 40)</td></tr>
+<tr><td>Todo pasa por el gerente</td><td>Matriz de alzada: aprobación automática bajo un umbral y score mínimo; gerente solo en excepciones</td><td>% aprobado automáticamente; horas de espera (hoy 48)</td></tr>
+<tr><td>Captura manual en ERP</td><td>Lectura automática de la propuesta (OCR) e integración con el ERP</td><td>% de NF-e con divergencia (hoy 6,8%)</td></tr>
+<tr><td>Sin SLA visibles</td><td>Tablero de SLA por etapa en tiempo real</td><td>Ciclo total en horas útiles</td></tr></table></div>
+<p class="note">Los umbrales de la matriz de alzada los define Finanzas; el kit no los indica.</p>
+</section>
+
+<section id="ishi">
+<h2>2. Diagrama de Ishikawa (6M)</h2>
+<p class="s">Problema: retraso de 5 días en el cierre contable y ciclo de facturación de más de 5 días útiles.</p>
+<div class="sc"><svg class="fish" id="fish" viewBox="0 0 900 430" width="900" height="430" role="img" aria-label="Diagrama de Ishikawa con las 6M"></svg></div>
+<p class="note">Fuente: sección 4 del documento SIPOC (auditorías internas). Las causas están resumidas.</p>
+</section>
+
+<section id="dash">
+<h2>3. Dashboard Presupuesto vs Real (año fiscal 2026)</h2>
+<div class="grid" id="kpis"></div>
+<h2>EBITDA por trimestre (USD miles)</h2><div id="ebitda"></div>
+<h2>Líneas con mayor sobrecosto frente al presupuesto</h2>
+<div class="sc"><table id="over"></table></div>
+<h2>Cuellos de botella y costo anual</h2>
+<div class="sc"><table id="bn"></table></div>
+<p class="note">Los totales de ingresos difieren entre hojas (48,5 M en resultados y 47,4 M en producto); el kit no explica la diferencia. Conviene confirmarla con Finanzas.</p>
+</section>
+
+<section id="proj">
+<h2>4. Proyección de EBITDA (próximos 4 trimestres)</h2>
+<p class="s">Escenario sin acción vs. escenario con automatización del flujo.</p>
+<div class="card"><label for="r">Reducción de costos de fricción con el plan: <b id="rv"></b></label><input id="r" type="range" min="0" max="90" step="5" value="60"></div>
+<div id="pr" style="margin-top:12px"></div>
+<div class="sc"><table id="pt"></table></div>
+<p class="note">Método: la «fricción» suma el sobrecosto real vs. presupuesto de fletes, reentregas, sistemas legados, PDD y cancelaciones logísticas (T1 385, T2 590, T3 1.130, T4 1.375 miles). Se extrapola con tendencia lineal; el EBITDA base sin fricción es el promedio de los 4 trimestres. El 60% es un supuesto editable, no un dato del kit. La extrapolación lineal es agresiva y sirve como señal de alerta, no como pronóstico.</p>
+</section>
+
+<script>
+const $=id=>document.getElementById(id),f=n=>n.toLocaleString('es-MX',{maximumFractionDigits:0}),p=n=>(n*100).toFixed(1).replace('.',',')+'%';
+const tabs=[['sipoc','SIPOC'],['ishi','Ishikawa'],['dash','Dashboard'],['proj','Proyección']];
+tabs.forEach(([id,t],i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(id);b.dataset.id=id;$('nav').appendChild(b)});
+function show(id){tabs.forEach(([k])=>$(k).classList.toggle('on',k===id));[...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.id===id))}
+show('sipoc');
+// Ishikawa
+const M=[['Método',['Sin POP documentado','Sin matriz de alzada automática','CIF/FOB sin verificar']],['Máquina',['ERP legado sin API','Sin OCR para PDF','3 hojas Excel sin sincronizar']],['Mano de obra',['Equipo en digitación manual','Burnout en cierres','Aprobaciones centralizadas']],['Material',['Propuestas incompletas','Códigos distintos al ERP','Dirección sin actualizar']],['Medición',['Sin SLA por etapa','Retrasos vistos a fin de mes','Pipeline sin visibilidad']],['Medio ambiente',['Comercial (SP) lejos del CD (SC)','Cultura de apagar incendios','Comunicación solo por correo']]];
+let s='<line x1="40" y1="215" x2="740" y2="215" stroke="currentColor" stroke-width="3"/><rect x="740" y="180" width="150" height="70" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>';
+['Retraso de 5 días en','cierre y ciclo >5 días','útiles de facturación'].forEach((t,i)=>s+=`<text x="815" y="${204+i*16}" font-size="12" text-anchor="middle">${t}</text>`);
+M.forEach(([n,c],i)=>{const top=i<3,col=i%3,x=130+col*230,y0=top?40:390,x1=x+90;
+s+=`<line x1="${x}" y1="${y0}" x2="${x1}" y2="215" stroke="currentColor" stroke-width="2"/><text x="${x-6}" y="${top?28:412}" font-size="14" font-weight="bold">${n}</text>`;
+c.forEach((t,j)=>{const yy=top?y0+45+j*45:y0-45-j*45,xx=x+(x1-x)*((yy-y0)/(215-y0));
+s+=`<line x1="${xx-14}" y1="${yy}" x2="${xx}" y2="${yy}" stroke="currentColor" stroke-width="1"/><text x="${xx-18}" y="${yy-3}" font-size="11" text-anchor="end">${t}</text>`})});
+$('fish').innerHTML=s;
+// Dashboard
+const Q=[1,2,3,4].map(i=>'T'+i),eb=[2111,2247,2601,2889],er=[1780.5,1832.5,1155,1002],ing=[10850,11750,12500,13400];
+$('kpis').innerHTML=[['Ingresos brutos','48,5 M','vs 48,6 M presupuesto (−0,2%)',0],['EBITDA','5,77 M','vs 9,85 M presupuesto (−41,4%)',1],['Utilidad neta','3,11 M','vs 5,97 M presupuesto (−47,9%)',1],['Fletes y logística','3,74 M','vs 2,38 M presupuesto (+57,1%)',1],['PDD (morosidad B2B)','1,11 M','vs 0,44 M presupuesto (+152%)',1],['Margen EBITDA T4','7,5%','vs 21,0% presupuestado',1]].map(k=>`<div class="card"><span>${k[0]}</span><b class="${k[3]?'bad':''}">${k[1]}</b><span>${k[2]}</span></div>`).join('');
+const mx=3000;$('ebitda').innerHTML=Q.map((q,i)=>`<div class="row"><span class="l">${q}</span><div class="t"><i style="width:${eb[i]/mx*100}%;background:var(--bar)"></i></div><span style="width:150px">Pres. ${f(eb[i])}</span></div><div class="row"><span class="l"></span><div class="t"><i style="width:${er[i]/mx*100}%;background:var(--ac)"></i></div><span style="width:150px">Real ${f(er[i])} (${p(er[i]/ing[i])})</span></div>`).join('')+'<p class="note">Gris: presupuesto. Azul: real (entre paréntesis, margen EBITDA real).</p>';
+const O=[['Reentregas y multas por divergencia',210,725],['Provisión deudores dudosos',440,1110],['Cancelaciones por retraso logístico',560,1235],['Fletes y logística de entrega',2380,3740],['Gastos administrativos y sistemas legados',1760,2020]];
+$('over').innerHTML='<tr><th>Línea</th><th>Presupuesto (miles)</th><th>Real (miles)</th><th>Desvío (miles)</th><th>Desvío %</th></tr>'+O.map(o=>`<tr><td>${o[0]}</td><td>${f(o[1])}</td><td>${f(o[2])}</td><td class="bad">+${f(o[2]-o[1])}</td><td class="bad">+${p(o[2]/o[1]-1)}</td></tr>`).join('');
+const B=[['Cierre contable mensual','2 días','7 días',180],['Homologación de crédito B2B','4 horas','48 horas',1250],['Reentregas y fletes de emergencia','0,8% de facturación','2,8%',960],['Divergencia en boletos/NF-e','<0,5%','6,8%',390],['Morosidad B2B >90 días','1,2% de ingresos','3,4%',1110]];
+const tot=B.reduce((a,b)=>a+b[3],0);
+$('bn').innerHTML='<tr><th>Métrica</th><th>Meta</th><th>Real</th><th>Impacto anual (miles)</th></tr>'+B.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td class="bad">${b[2]}</td><td>${f(b[3])}</td></tr>`).join('')+`<tr><th colspan="3">Total estimado</th><th>${f(tot)}</th></tr>`;
+// Proyección
+const fr=[385,590,1130,1375],base=eb.map((_,i)=>er[i]+fr[i]).reduce((a,b)=>a+b)/4;
+const xs=[1,2,3,4],mxs=2.5,myf=fr.reduce((a,b)=>a+b)/4,sl=xs.reduce((a,x,i)=>a+(x-mxs)*(fr[i]-myf),0)/5,ic=myf-sl*mxs;
+function draw(){const r=$('r').value/100;$('rv').textContent=Math.round(r*100)+'%';
+const rows=[5,6,7,8].map(x=>{const fx=ic+sl*x;return{q:'T'+x,fx,a:base-fx,b:base-fx*(1-r)}});
+const m=Math.max(...rows.map(o=>Math.abs(o.a)),...rows.map(o=>o.b));
+$('pr').innerHTML=rows.map(o=>`<div class="row"><span class="l">${o.q}</span><div class="t"><i style="width:${Math.max(o.a,0)/m*100}%;background:var(--bad)"></i></div><span style="width:120px">Sin acción ${f(o.a)}</span></div><div class="row"><span class="l"></span><div class="t"><i style="width:${o.b/m*100}%;background:var(--ok)"></i></div><span style="width:120px">Con plan ${f(o.b)}</span></div>`).join('');
+const sa=rows.reduce((a,o)=>a+o.a,0),sb=rows.reduce((a,o)=>a+o.b,0);
+$('pt').innerHTML='<tr><th>Trimestre</th><th>Fricción proyectada</th><th>EBITDA sin acción</th><th>EBITDA con plan</th></tr>'+rows.map(o=>`<tr><td>${o.q}</td><td>${f(o.fx)}</td><td class="${o.a<0?'bad':''}">${f(o.a)}</td><td>${f(o.b)}</td></tr>`).join('')+`<tr><th>Total 4 trimestres</th><th></th><th>${f(sa)}</th><th>${f(sb)}</th></tr><tr><th colspan="3">Diferencia a favor del plan (miles de USD)</th><th class="ok">${f(sb-sa)}</th></tr>`}
+$('r').oninput=draw;draw();
+</script></main></body></html>
